@@ -44,8 +44,9 @@ describe('TravelAgency structured data in index.html', () => {
     assert.equal(data().priceRange, 'Best');
   });
 
-  test('opening hours are present', () => {
-    assert.equal(data().openingHours.length, 1);
+  test('opening hours are every day 08:30 to 20:00, in the schema.org format', () => {
+    assert.deepEqual(data().openingHours, ['Mo-Su 08:30-20:00']);
+    for (const h of data().openingHours) assert.match(h, /^(Mo|Tu|We|Th|Fr|Sa|Su)(-(Mo|Tu|We|Th|Fr|Sa|Su))? ([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/);
   });
 
   test('url matches the canonical link and description matches the meta description', () => {
@@ -62,6 +63,16 @@ describe('TravelAgency structured data in index.html', () => {
     assert.equal(a.addressRegion, 'Uttar Pradesh');
     assert.match(a.postalCode, /^[1-9]\d{5}$/);
     assert.equal(a.addressCountry, 'IN');
+  });
+
+  test('PIN code is 201304 everywhere: postalCode, street address, footer and Contact page', () => {
+    const a = data().address;
+    assert.equal(a.postalCode, '201304');
+    assert.deepEqual(a.streetAddress.match(/\b\d{6}\b/g), ['201304']);
+    for (const f of ['Footer.tsx', 'ContactPage.tsx']) {
+      const pins = fs.readFileSync(path.join(ROOT, 'src/components', f), 'utf8').match(/\b2013\d{2}\b/g);
+      assert.deepEqual([...new Set(pins)], ['201304'], f);
+    }
   });
 
   test('geo coordinates are numeric and fall within Noida', () => {
