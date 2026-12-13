@@ -82,6 +82,13 @@ describe('TravelAgency structured data in index.html', () => {
     assert.ok(lat > 28.4 && lat < 28.7, `latitude ${g.latitude}`);
     assert.ok(lng > 77.2 && lng < 77.6, `longitude ${g.longitude}`);
   });
+
+  test('map location is the same in the structured data, geo.position and ICBM tags', () => {
+    const g = data().geo;
+    assert.deepEqual([g.latitude, g.longitude], ['28.513685', '77.376205']);
+    assert.equal(metaContent('geo.position'), `${g.latitude};${g.longitude}`);
+    assert.equal(metaContent('ICBM'), `${g.latitude}, ${g.longitude}`);
+  });
 });
 
 describe('TravelAgency structured data after a production build', () => {
