@@ -41,7 +41,7 @@ describe('TravelAgency structured data in index.html', () => {
     assert.equal(data().name, 'OMy Travel');
     assert.equal(data().telephone, '+91 98918 06143');
     assert.match(data().telephone.replace(/ /g, ''), /^\+91[6-9]\d{9}$/);
-    assert.equal(data().priceRange, 'Best');
+    assert.equal(data().priceRange, '₹₹');
   });
 
   test('opening hours are every day 08:30 to 20:00, in the schema.org format', () => {
