@@ -44,9 +44,13 @@ describe('TravelAgency structured data in index.html', () => {
     assert.equal(data().priceRange, '₹₹');
   });
 
-  test('opening hours are every day 08:30 to 20:00, in the schema.org format', () => {
-    assert.deepEqual(data().openingHours, ['Mo-Su 08:30-20:00']);
-    for (const h of data().openingHours) assert.match(h, /^(Mo|Tu|We|Th|Fr|Sa|Su)(-(Mo|Tu|We|Th|Fr|Sa|Su))? ([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/);
+  test('opening hours are every day 08:30 to 20:00, in the form Google documents', () => {
+    const h = data().openingHoursSpecification;
+    assert.equal(h['@type'], 'OpeningHoursSpecification');
+    assert.deepEqual(h.dayOfWeek, ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
+    for (const t of [h.opens, h.closes]) assert.match(t, /^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/);
+    assert.deepEqual([h.opens, h.closes], ['08:30:00', '20:00:00']);
+    assert.equal(data().openingHours, undefined, 'hours must be given once only');
   });
 
   test('url matches the canonical link and description matches the meta description', () => {
@@ -111,5 +115,22 @@ describe('TravelAgency structured data after a production build', () => {
     const { image } = JSON.parse(blocks(html)[0]);
     assert.ok(image.startsWith(SITE));
     assert.ok(fs.existsSync(path.join(out, image.slice(SITE.length))), `${image} is not in the build: update "image" in index.html`);
+  });
+});
+
+describe('robots.txt', () => {
+  const robots = fs.readFileSync(path.join(ROOT, 'public/robots.txt'), 'utf8');
+
+  test('the Sitemap line points to a sitemap file of this site that exists and lists the home page', () => {
+    const maps = [...robots.matchAll(/^Sitemap:\s*(\S+)\s*$/gm)].map((m) => m[1]);
+    assert.deepEqual(maps, [`${SITE}sitemap.xml`]);
+    const xml = fs.readFileSync(path.join(ROOT, 'public/sitemap.xml'), 'utf8');
+    assert.match(xml, /<urlset[\s\S]*<\/urlset>/);
+    assert.ok(xml.includes(`<loc>${SITE}</loc>`));
+  });
+
+  test('crawling of the whole site stays allowed', () => {
+    assert.match(robots, /^User-agent: \*\s*$/m);
+    assert.doesNotMatch(robots, /^Disallow:[ \t]*\S/m);
   });
 });

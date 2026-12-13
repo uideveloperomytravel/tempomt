@@ -43,9 +43,12 @@
         "url": "https://www.omytravel.com/",
         "telephone": "+91 98918 06143",
         "priceRange": "₹₹",
-        "openingHours": [
-          "Mo-Su 08:30-20:00"
-        ],
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "08:30:00",
+          "closes": "20:00:00"
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Logix technova, Sector 132 Noida, Noida, India, 201304",
