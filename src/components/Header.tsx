@@ -10,6 +10,9 @@ interface HeaderProps {
   onEnquireNow: () => void;
 }
 
+const PHONE_DISPLAY = '+91 98918 06143';
+const PHONE_HREF = 'tel:+919891806143';
+
 const NAV_ITEMS: { label: string; page: Page }[] = [
   { label: 'Home', page: 'home' },
   { label: 'Packages', page: 'packages' },
@@ -36,13 +39,13 @@ export function Header({ currentPage, onNavigate, onEnquireNow }: HeaderProps) {
           <button onClick={() => go('home')} className="flex items-center gap-1">
             <img src={imgLogo} alt="OMT Logo" className="w-auto h-9" />
           </button>
-          <button
-            onClick={onEnquireNow}
+          <a
+            href={PHONE_HREF}
             className="p-2 -mr-2 text-[#155DFC]"
-            aria-label="Enquire now"
+            aria-label={`Call us: ${PHONE_DISPLAY}`}
           >
             <Phone className="w-5 h-5" />
-          </button>
+          </a>
         </div>
       </header>
 
@@ -83,6 +86,13 @@ export function Header({ currentPage, onNavigate, onEnquireNow }: HeaderProps) {
             >
               Enquire Now
             </button>
+            <a
+              href={PHONE_HREF}
+              className="mt-3 flex items-center justify-center gap-2 border border-[#155DFC] text-[#155DFC] py-3 rounded-xl font-medium"
+            >
+              <Phone className="w-4 h-4" />
+              Call us: {PHONE_DISPLAY}
+            </a>
           </div>
         </div>
       )}
@@ -112,6 +122,10 @@ export function Header({ currentPage, onNavigate, onEnquireNow }: HeaderProps) {
               </nav>
             </div>
             <div className="flex items-center gap-4">
+              <a href={PHONE_HREF} className="flex items-center gap-2 text-gray-600 text-sm whitespace-nowrap hover:text-[#155DFC]">
+                <Phone className="w-4 h-4 text-[#155DFC]" />
+                Call us: {PHONE_DISPLAY}
+              </a>
               <a href="mailto:sales@omytravel.com" className="hidden xl:flex items-center gap-2 text-gray-600 text-sm hover:text-[#155DFC]">
                 <Mail className="w-4 h-4 text-[#155DFC]" />
                 sales@omytravel.com
